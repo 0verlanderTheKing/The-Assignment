@@ -1,0 +1,22 @@
+name: The Assignment CI
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '9.0.310'
+
+      - name: Build
+        run: dotnet build "./The Assignment.csproj" --configuration Release
